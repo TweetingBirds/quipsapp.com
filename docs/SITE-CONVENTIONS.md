@@ -16,6 +16,7 @@ the Email Course nav item, press.html had a different footer encoding, etc.).
 | `collections/<id>.html` | Pre-rendered collection pages | **Generated** by `scripts/build-collections.mjs` — never hand-edit; edit the script's template |
 | `course.html` | 7-day email course landing | |
 | `quote-unquote.html` | Quote Unquote newsletter landing page | Subscribe form + archive list; linked from the homepage newsletter section |
+| `links.html` | The one link in the Instagram bio | Top card shows the newest Quote Unquote issue that has gone out (read from `quote-unquote.html`'s archive `data-publish-at`), so the bio never needs a weekly edit. App Store button uses `/go/appstore.html?p=bio`. No signup form, so the plain CSP |
 | `quote-unquote/<n>-<slug>.html` | Individual newsletter editions | Hand-authored (not generated); root-absolute paths like `collections/<id>.html`. See **Quote Unquote editions** below for the per-issue mailto subject and the no-pull-quote rule |
 | `support.html` | Support + FAQ (renders `faqs.json`) | |
 | `releases.html` | What's New / changelog | |
