@@ -726,17 +726,22 @@
     // <a hidden data-publish-at="2026-10-22T13:00:00Z"> stays hidden until that
     // moment, so a link to an issue can merge before the issue is sent. It is
     // revealed on load once the time has passed, or at that time if the page is
-    // still open. Without JS it stays hidden.
+    // still open. Without JS it stays hidden. An optional data-expire-at hides it
+    // again from that moment (links.html uses it for each week's post links).
     function initPublishGuards() {
+        const later = (ms, fn) => { if (ms > 0 && ms < 2147483647) setTimeout(fn, ms); };
         document.querySelectorAll('[data-publish-at]').forEach(node => {
             const at = Date.parse(node.dataset.publishAt);
             if (isNaN(at)) return;
-            const wait = at - Date.now();
-            if (wait <= 0) {
+            const until = Date.parse(node.dataset.expireAt || '');
+            const now = Date.now();
+            if (!isNaN(until) && until <= now) return;
+            if (at <= now) {
                 node.hidden = false;
-            } else if (wait < 2147483647) {
-                setTimeout(() => { node.hidden = false; }, wait);
+            } else {
+                later(at - now, () => { node.hidden = false; });
             }
+            if (!isNaN(until)) later(until - now, () => { node.hidden = true; });
         });
     }
 

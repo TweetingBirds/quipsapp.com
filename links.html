@@ -131,6 +131,35 @@
                         <p data-latest="blurb">One quote a week, unpacked: the story behind it and where it actually came from.</p>
                     </div>
                 </a>
+            </div>
+
+            <!-- WEEKLY LINKS. One <a> per post that says "link in bio", newest first.
+                 data-publish-at = when the post goes out (UTC); data-expire-at = when
+                 to drop it (usually 7 days later). Both are required. Hidden until
+                 publish-at and again after expire-at (js/main.js publish guard), so a
+                 week's links can merge days before the posts. The weekly social plan
+                 task adds next week's links here by PR and removes expired ones.
+                 Plain URLs only, no tracking parameters. -->
+            <h2 class="links-heading" id="weekly-heading" hidden>From this week's posts</h2>
+            <div class="qu-archive-list" id="weekly-links">
+                <a class="qu-archive-item link-item" href="collections/new-year.html" hidden data-publish-at="2026-12-07T02:00:00Z" data-expire-at="2026-12-14T02:00:00Z">
+                    <span class="qu-archive-number">Sun Dec 6</span>
+                    <div class="qu-archive-item-body">
+                        <h3>Joan Didion and the New Year collection</h3>
+                        <p>“Keep on nodding terms with the people we used to be.” Verified quotes for the end of the year.</p>
+                    </div>
+                </a>
+                <a class="qu-archive-item link-item" href="collections/civil-rights-voices.html" hidden data-publish-at="2026-12-02T00:00:00Z" data-expire-at="2026-12-09T00:00:00Z">
+                    <span class="qu-archive-number">Tue Dec 1</span>
+                    <div class="qu-archive-item-body">
+                        <h3>Rosa Parks and Civil Rights Voices</h3>
+                        <p>“The only tired I was, was tired of giving in.” The verified collection behind the post.</p>
+                    </div>
+                </a>
+            </div>
+
+            <h2 class="links-heading">Everything else</h2>
+            <div class="qu-archive-list">
                 <a class="btn btn-primary links-btn" href="/go/appstore.html?p=bio">Get Quips on the App Store</a>
                 <a class="btn btn-secondary links-btn" href="quote-unquote.html">Subscribe to Quote Unquote (free)</a>
                 <a class="btn btn-secondary links-btn" href="collections.html">Browse the verified quote collections</a>
@@ -142,9 +171,25 @@
         .links-page { padding-top: calc(64px + 3rem); min-height: 70vh; }
         .links-intro { max-width: 640px; margin: 0 auto 2rem; text-align: center; color: var(--text-secondary); }
         .links-page .qu-archive-item { border: 1px solid var(--border-color); }
+        .links-heading { max-width: 640px; margin: 2.5rem auto 1rem; font-size: 1rem; font-weight: 600; color: var(--text-secondary); text-align: center; }
         .links-btn { width: 100%; padding: 1rem 1.25rem; font-size: 1rem; }
     </style>
     <script>
+    (function () {
+        // Show "From this week's posts" only while one of its links is live
+        // (same rule as the publish guard in js/main.js).
+        var heading = document.getElementById('weekly-heading');
+        function refresh() {
+            var now = Date.now();
+            heading.hidden = ![].some.call(document.querySelectorAll('#weekly-links [data-publish-at]'), function (a) {
+                var at = Date.parse(a.getAttribute('data-publish-at'));
+                var until = Date.parse(a.getAttribute('data-expire-at') || '');
+                return at <= now && (isNaN(until) || until > now);
+            });
+        }
+        refresh();
+        setInterval(refresh, 60000);
+    })();
     (function () {
         // Newest issue on quote-unquote.html whose data-publish-at has passed (items
         // without one are already out). Same rule as main.js's publish guard.
