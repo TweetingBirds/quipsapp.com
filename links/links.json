@@ -1,0 +1,24 @@
+{
+  "about": "Source for quipsapp.com/links/, the Instagram bio link (scripts/build-links.mjs builds links/index.html in CI). One entry per social week: week (its Monday, YYYY-MM-DD) and links, the destinations of that week's posts that say \"link in bio\". Each link has title, text, href (a root-relative site path, no query string), an optional label (the eyebrow, e.g. \"Tue Dec 1\") and an optional from (US Eastern, \"2026-12-01T19:00\", the post's time) so it appears when the post goes out. The newest Quote Unquote issue comes from quote-unquote.html on its own, so don't list it here, or the App Store, newsletter or collections index, which are always on the page. A week goes live at 12:00 AM US Eastern on its Monday (or its own from) and stays until the next week goes live. The weekly social plan task adds each new week. Run `node scripts/build-links.mjs --check` after editing.",
+  "weeks": [
+    {
+      "week": "2026-11-30",
+      "links": [
+        {
+          "label": "Tue Dec 1",
+          "title": "Rosa Parks and Civil Rights Voices",
+          "text": "“The only tired I was, was tired of giving in.” The verified collection behind the post.",
+          "href": "/collections/civil-rights-voices.html",
+          "from": "2026-12-01T19:00"
+        },
+        {
+          "label": "Sun Dec 6",
+          "title": "Joan Didion and the New Year collection",
+          "text": "“Keep on nodding terms with the people we used to be.” Verified quotes for the end of the year.",
+          "href": "/collections/new-year.html",
+          "from": "2026-12-06T21:00"
+        }
+      ]
+    }
+  ]
+}

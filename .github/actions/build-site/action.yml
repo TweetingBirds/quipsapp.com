@@ -240,3 +240,10 @@ runs:
   - name: Build Save to Quips landing pages
     run: node scripts/build-save-pages.mjs
     shell: bash
+  - name: Build the Instagram bio links page
+    # links/index.html from links/links.json and the issue archive in
+    # quote-unquote.html. Fails on a bad week, a link with a query string, or a
+    # link to a page or collection that doesn't exist.
+    run: node scripts/build-links.mjs
+    shell: bash
+

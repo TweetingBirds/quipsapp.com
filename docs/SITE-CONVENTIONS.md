@@ -16,6 +16,7 @@ the Email Course nav item, press.html had a different footer encoding, etc.).
 | `collections/<id>.html` | Pre-rendered collection pages | **Generated** by `scripts/build-collections.mjs` — never hand-edit; edit the script's template |
 | `course.html` | 7-day email course landing | |
 | `quote-unquote.html` | Quote Unquote newsletter landing page | Subscribe form + archive list; linked from the homepage newsletter section |
+| `links/index.html` | The one link in the Instagram bio (`quipsapp.com/links/`) | **Generated** by `scripts/build-links.mjs` from `links/links.json` — never hand-edit. Shows the newest Quote Unquote issue (from this page's archive `data-publish-at`), the current week's post links (each gated by its post time), then the standing links. The weekly social plan task adds each week to `links.json`. `noindex`; root-absolute paths |
 | `quote-unquote/<n>-<slug>.html` | Individual newsletter editions | Hand-authored (not generated); root-absolute paths like `collections/<id>.html`. See **Quote Unquote editions** below for the per-issue mailto subject and the no-pull-quote rule |
 | `support.html` | Support + FAQ (renders `faqs.json`) | |
 | `releases.html` | What's New / changelog | |

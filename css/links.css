@@ -1,0 +1,7 @@
+/* quipsapp.com/links/ only (scripts/build-links.mjs). The rest comes from styles.css. */
+.links-page { padding-top: calc(64px + 3rem); min-height: 70vh; }
+.links-intro { max-width: 640px; margin: 0 auto 1rem; text-align: center; color: var(--text-secondary); }
+.links-page .qu-archive-list { margin-top: 1.5rem; }
+.links-page .qu-archive-item { border: 1px solid var(--border-color); }
+.links-heading { margin: 1rem 0 0; font-size: 1rem; font-weight: 600; color: var(--text-secondary); text-align: center; }
+.links-btn { width: 100%; padding: 1rem 1.25rem; font-size: 1rem; }

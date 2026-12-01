@@ -40,7 +40,7 @@
         // Pageviews of this page in Cloudflare Web Analytics = badge clicks.
         var APP_STORE_BASE = 'https://apps.apple.com/app/id6752503448?pt=121730518&mt=8';
 
-        var ALLOWED_PLACEMENTS = ['hero', 'cta', 'nav', 'collection', 'save'];
+        var ALLOWED_PLACEMENTS = ['hero', 'cta', 'nav', 'collection', 'save', 'bio'];
         var param = new URLSearchParams(window.location.search).get('p');
         var placement = ALLOWED_PLACEMENTS.indexOf(param) !== -1 ? param : 'site';
         var url = APP_STORE_BASE + '&ct=website-' + placement;
