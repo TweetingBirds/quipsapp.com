@@ -19,6 +19,39 @@
           "from": "2026-12-06T21:00"
         }
       ]
+    },
+    {
+      "week": "2026-12-07",
+      "links": [
+        {
+          "label": "Mon Dec 7",
+          "title": "Hanukkah, with the sources",
+          "text": "The Talmud on why the menorah grows each night, Maimonides and Hannah Senesh, all verified.",
+          "href": "/collections/hanukkah.html",
+          "from": "2026-12-07T19:00"
+        },
+        {
+          "label": "Tue Dec 8",
+          "title": "John Lennon and Daily Inspiration",
+          "text": "“Life is what happens to you / While you’re busy making other plans,” and the 1957 line it came from.",
+          "href": "/collections/inspiration-daily.html",
+          "from": "2026-12-08T19:00"
+        },
+        {
+          "label": "Wed Dec 9",
+          "title": "Grace Hopper and Curiosity & Discovery",
+          "text": "“The most damaging phrase in the language is: We’ve always done it this way.” Damaging, not dangerous.",
+          "href": "/collections/curiosity-discovery.html",
+          "from": "2026-12-09T12:00"
+        },
+        {
+          "label": "Sun Dec 13",
+          "title": "Emily Dickinson and Great Poems",
+          "text": "“‘Hope’ is the thing with feathers.” Verified lines from the poems people quote most.",
+          "href": "/collections/great-poems.html",
+          "from": "2026-12-13T21:00"
+        }
+      ]
     }
   ]
 }
