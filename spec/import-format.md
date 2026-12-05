@@ -26,7 +26,7 @@ Rules:
 - **One quote per entry.** Don't merge separate quotes into one entry, and don't split one passage into several.
 - **A fresh id for every quote:** a UUID such as `"6F1C2B3A-8D4E-4F5A-9B6C-7D8E9F0A1B2C"`. Two entries MUST NOT share an id. When the source has its own stable id (a Kindle highlight location, a Readwise id, a spreadsheet row), you MAY derive a UUID from it so the same quote always gets the same id.
 - **Dates.** Write the day the quote was said or written as `YYYY-MM-DDT00:00:00Z`, and say how much of it you know with `datePrecision`: `fullDate`, `monthYear` (use the 1st of the month), `year` (use January 1st) or `unknown`. If the source gives no date, use `"datePrecision": "unknown"` with any timestamp (the file's own `exportDate` is fine). Never put today's date on a quote just because you don't know its date.
-- **Dates you inferred** ("last spring", "when she was four", a book's publication year standing in for the day it was read) get `"dateIsConfirmed": false`. Quips keeps those off On This Day and lists them for the person to check.
+- **Say whether each date is confirmed.** Write `dateIsConfirmed` on every quote: `true` for a date the source or the person gave you (and for `unknown`), `false` for one you inferred ("last spring", "when she was four", a book's publication year standing in for the day it was read). Quips keeps unconfirmed dates off On This Day and lists them for the person to check. Quips reads a quote's place only when the quote has `dateIsConfirmed`, so a quote with a `placeName` and no `dateIsConfirmed` loses its place.
 - **People.** Put who said or wrote it in `authors`, as `[{ "name": "Maya Angelou" }]`. For a child or a friend, use the name the person uses ("Theo", "Grandpa Joe"). At most 5 authors per quote.
 - **Where it came from.** Put the book, talk, course, episode or film title in `source`, and its kind in `sourceType` (see [Source types](#source-types)): a book is `book`, a conference talk is `speech` or `lecture`, an online course is `lecture`, something said at home is `inPerson`.
 - **Tags** are short topic words the person would filter by (`"courage"`, `"parenting"`), at most 8 per quote. Don't add tags the person didn't ask for unless the source has them. Each tag MUST have `name`, `colorName` and `hidden` (`false`).
@@ -55,6 +55,7 @@ A complete file with one quote. Copy it, then replace and repeat the quote.
       "sourceType": "speech",
       "timestamp": "2026-03-14T00:00:00Z",
       "datePrecision": "fullDate",
+      "dateIsConfirmed": true,
       "notes": "She said it's an old proverb, not hers.",
       "isFavorite": false,
       "colorName": "teal",
@@ -101,12 +102,12 @@ Quips also writes a `.quipsarchive` file (a ZIP holding this JSON and the quotes
 | `tags` | array of [tags](#tag) | **Required**, may be `[]`. At most 8 are kept. |
 | `authors` | array of [authors](#author) | Who said or wrote it. At most 5 are kept. An array of plain name strings (`["Maya Angelou"]`) is also read, but not a mix of objects and strings. |
 | `datePrecision` | string | How much of `timestamp` is known: `fullDate`, `monthYear`, `year` or `unknown`. Missing reads as `fullDate`. |
-| `dateIsConfirmed` | boolean | `false` when the date is a guess or a fill-in. Such quotes stay off On This Day and the calendar, and Tidy Library lists them to check. Missing reads as `true`. |
+| `dateIsConfirmed` | boolean | `false` when the date is a guess or a fill-in. Such quotes stay off On This Day and the calendar, and Tidy Library lists them to check. Missing reads as `true`, but write it anyway: Quips reads `placeName`, `latitude` and `longitude` only from a quote that has it. |
 | `sourceType` | string | The kind of source, one of the [source types](#source-types). Missing reads as unspecified. |
 | `collectionNames` | array of strings | Collections to file the quote in, by name (case and accents ignored). A name the library doesn't have creates that collection. Missing or empty files the quote in the default collection. |
 | `dateAdded` | date-time | When it was added to the library. Missing reads as the moment of import. |
-| `placeName` | string | Where it was said ("Moscone Center, San Francisco"). Cut at 200 characters. |
-| `latitude`, `longitude` | number | The place's coordinates, in degrees. Only together, and only when you know them. |
+| `placeName` | string | Where it was said ("Moscone Center, San Francisco"). Cut at 200 characters. Read only when the quote has `dateIsConfirmed`. |
+| `latitude`, `longitude` | number | The place's coordinates, in degrees. Only together, only when you know them, and only with `dateIsConfirmed`. |
 
 Quips' own exports also carry `colorLightHex`, `colorDarkHex`, `publicQuoteId`, `collectionIds` and `attachments`. A file made outside Quips SHOULD leave them out.
 
