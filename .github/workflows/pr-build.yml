@@ -67,7 +67,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          for f in privacy.html terms.html spec/quote-markup.html sitemap.xml links/index.html \
+          for f in privacy.html terms.html spec/quote-markup.html spec/import-format.html sitemap.xml links/index.html \
                    collections-stats.json images/quips-press-kit.zip; do
             if [ ! -s "$f" ]; then
               echo "::error::$f was not generated"

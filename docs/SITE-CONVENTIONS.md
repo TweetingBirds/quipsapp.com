@@ -24,6 +24,8 @@ the Email Course nav item, press.html had a different footer encoding, etc.).
 | `privacy.html` | Privacy policy | **Generated** by `scripts/build-legal.mjs` from `legal/privacy.md` — never hand-edit; edit the Markdown |
 | `terms.html` | Terms & conditions | **Generated** by `scripts/build-legal.mjs` from `legal/terms.md` — never hand-edit; edit the Markdown |
 | `spec/quote-markup.html` | Quote Markup spec | **Generated** by `scripts/build-spec.mjs` from `spec/quote-markup.md`, which is a verbatim copy of `SPEC.md` in the private `quote-markup` repo — do not edit it here; run `node scripts/sync-spec.mjs --update` (PR builds check it against `.spec-version`). Reuses the legal pages' shell |
+| `spec/import-format.html` | Quips import file format, written first for AI assistants | **Generated** by `scripts/build-spec.mjs` from `spec/import-format.md`, which is the source of truth (owned here, unlike Quote Markup). `spec/import-schema.json` (JSON Schema) and `spec/import-example.json` sit beside it and are served as they are. Describes what `ImportExportManager` in quotebook-ios reads, so change the three together when the app's export format changes. The app's Import & Export screen links here |
+| `llms.txt` | Plain-text pointer for AI assistants | Hand-written. Names the import format, schema and example. Listed in the deploy allowlist |
 | `404.html` | GitHub Pages not-found page | `noindex`; all paths root-absolute (it renders at any missing URL depth) |
 
 ## Canonical `<head>` requirements (every page)

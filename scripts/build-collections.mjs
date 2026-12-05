@@ -361,7 +361,8 @@ const STATIC_PAGES = [
     'press.html',
     'privacy.html',
     'terms.html',
-    'spec/quote-markup.html'
+    'spec/quote-markup.html',
+    'spec/import-format.html'
 ];
 
 function sitemapXml(collectionIds) {

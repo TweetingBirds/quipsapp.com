@@ -1,0 +1,16 @@
+# Quips
+
+> Quips is an iPhone, iPad and Mac app for saving quotes from books, talks, courses, podcasts and the people around you. It imports a JSON file of quotes, so an AI assistant can turn notes, highlights or another app's export into a file the person opens in Quips.
+
+If someone asks you to make a file to import into Quips, follow the instructions in the import format. It says which fields every quote needs, how to write dates, and to leave out anything you aren't sure of rather than invent it.
+
+## Import format
+
+- [Quips import format](https://quipsapp.com/spec/import-format.md): instructions for AI assistants, then the full spec (plain Markdown; also at https://quipsapp.com/spec/import-format.html)
+- [JSON Schema](https://quipsapp.com/spec/import-schema.json): validate the file against this before handing it over
+- [Example file](https://quipsapp.com/spec/import-example.json): a complete file that imports as it is
+
+## Optional
+
+- [Quote Markup](https://quipsapp.com/spec/quote-markup.md): how a web page marks up a quotation so Quips can save it
+- [Support](https://quipsapp.com/support.html)

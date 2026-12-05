@@ -58,7 +58,7 @@ node scripts/build-press-kit.mjs
 echo "Rebuilding terms.html/privacy.html from legal/*.md"
 node scripts/build-legal.mjs
 
-echo "Rebuilding spec/quote-markup.html from spec/quote-markup.md"
+echo "Rebuilding the spec pages in spec/ from their Markdown"
 node scripts/build-spec.mjs
 
 echo "Serving http://localhost:${PORT}  (Ctrl+C to stop)"
