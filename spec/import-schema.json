@@ -177,7 +177,7 @@
         },
         "dateIsConfirmed": {
           "type": "boolean",
-          "description": "false for a guessed or inferred date: kept off On This Day and listed in Tidy Library to check. Missing reads as true."
+          "description": "false for a guessed or inferred date: kept off On This Day and listed in Tidy Library to check. Missing reads as true, but write it on every quote: placeName, latitude and longitude are read only from a quote that has it."
         },
         "sourceType": {
           "enum": [
@@ -222,7 +222,7 @@
         "placeName": {
           "type": "string",
           "maxLength": 200,
-          "description": "Where it was said."
+          "description": "Where it was said. Read only when the quote has dateIsConfirmed."
         },
         "latitude": {
           "type": "number",
@@ -237,10 +237,15 @@
       },
       "dependentRequired": {
         "latitude": [
-          "longitude"
+          "longitude",
+          "dateIsConfirmed"
         ],
         "longitude": [
-          "latitude"
+          "latitude",
+          "dateIsConfirmed"
+        ],
+        "placeName": [
+          "dateIsConfirmed"
         ]
       }
     },
