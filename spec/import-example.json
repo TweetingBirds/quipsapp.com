@@ -1,0 +1,83 @@
+{
+  "version": "1.0",
+  "formatVersion": 2,
+  "exportDate": "2026-12-05T00:00:00Z",
+  "quotes": [
+    {
+      "id": "6F1C2B3A-8D4E-4F5A-9B6C-7D8E9F0A1B2C",
+      "content": "If you want to go fast, go alone. If you want to go far, go together.",
+      "authors": [{ "name": "Priya Raman" }],
+      "source": "Leading Small Teams (keynote)",
+      "sourceType": "speech",
+      "timestamp": "2026-03-14T00:00:00Z",
+      "datePrecision": "fullDate",
+      "placeName": "Moscone Center, San Francisco",
+      "notes": "She said it's an old proverb, not hers.",
+      "isFavorite": false,
+      "colorName": "teal",
+      "tags": [{ "name": "teamwork", "colorName": "green", "hidden": false }],
+      "collectionNames": ["Talks"]
+    },
+    {
+      "id": "0B7E5C1D-2A3F-4E6B-8C9D-1F2A3B4C5D6E",
+      "content": "What do we live for, if it is not to make life less difficult to each other?",
+      "authors": [{ "name": "George Eliot" }],
+      "source": "Middlemarch",
+      "sourceType": "book",
+      "timestamp": "1872-01-01T00:00:00Z",
+      "datePrecision": "year",
+      "notes": "",
+      "isFavorite": true,
+      "colorName": "violet",
+      "tags": [{ "name": "kindness", "colorName": "rose", "hidden": false }]
+    },
+    {
+      "id": "C4D5E6F7-1A2B-4C3D-9E8F-7A6B5C4D3E2F",
+      "content": "The moon is following us because it likes our car.",
+      "authors": [{ "name": "Theo" }],
+      "source": "Drive home from Grandma's",
+      "sourceType": "inPerson",
+      "timestamp": "2025-05-01T00:00:00Z",
+      "datePrecision": "monthYear",
+      "dateIsConfirmed": false,
+      "notes": "Age 4. Sometime last spring.",
+      "isFavorite": true,
+      "colorName": "amber",
+      "tags": [],
+      "collectionNames": ["Kids"]
+    },
+    {
+      "id": "9A8B7C6D-5E4F-4A3B-8C2D-1E0F9A8B7C6D",
+      "content": "Write the sentence you'd underline.",
+      "authors": [],
+      "source": "Writing workshop handout",
+      "sourceType": "lecture",
+      "timestamp": "2026-12-05T00:00:00Z",
+      "datePrecision": "unknown",
+      "notes": "No name on the handout.",
+      "isFavorite": false,
+      "colorName": "sky",
+      "tags": [{ "name": "writing", "colorName": "blue", "hidden": false }]
+    }
+  ],
+  "authors": [
+    {
+      "name": "George Eliot",
+      "dateOfBirth": "1819-11-22",
+      "dateOfBirthPrecision": "fullDate",
+      "dateOfDeath": "1880-12-22",
+      "dateOfDeathPrecision": "fullDate",
+      "bio": "Pen name of Mary Ann Evans, English novelist."
+    }
+  ],
+  "collections": [
+    {
+      "id": "3E2D1C0B-9A8F-4E7D-8C6B-5A4F3E2D1C0B",
+      "name": "Kids",
+      "colorName": "orange",
+      "iconName": "figure.2.and.child.holdinghands",
+      "isDefault": false,
+      "summary": "Things the kids said."
+    }
+  ]
+}

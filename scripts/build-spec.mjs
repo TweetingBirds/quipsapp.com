@@ -1,13 +1,18 @@
 #!/usr/bin/env node
-// Build script: renders /spec/quote-markup.html from spec/quote-markup.md.
+// Build script: renders each spec page in /spec/ from its Markdown:
 //
-// The Markdown is the source of truth, so the spec can also be fetched as plain text
+// - spec/quote-markup.html from spec/quote-markup.md (the Quote Markup spec)
+// - spec/import-format.html from spec/import-format.md (the Quips import file format,
+//   written first for AI assistants; its schema and example sit beside it as
+//   spec/import-schema.json and spec/import-example.json)
+//
+// The Markdown is the source of truth, so each spec can also be fetched as plain text
 // (https://quipsapp.com/spec/quote-markup.md) by anything that wants to parse it.
 // The page reuses the legal pages' shell (build-legal.mjs `pageHtml`), then adjusts it
 // for a page that lives one directory down.
 //
 // Markdown subset: # / ## / ### headings (ids derived from the text), paragraphs,
-// `-` lists, pipe tables, fenced code blocks, and inline `code`, **bold**, *italic*
+// `-` and `1.` lists, pipe tables, fenced code blocks, and inline `code`, **bold**, *italic*
 // and [links](url).
 //
 // Output is gitignored. Run locally with: node scripts/build-spec.mjs
@@ -120,6 +125,21 @@ function render(source) {
             continue;
         }
 
+        if (/^\d+\.\s+/.test(line)) {
+            const items = [];
+            while (i < lines.length && /^\d+\.\s+/.test(lines[i])) {
+                let item = lines[i].replace(/^\d+\.\s+/, '');
+                i += 1;
+                while (i < lines.length && /^\s+\S/.test(lines[i])) {
+                    item += ` ${lines[i].trim()}`;
+                    i += 1;
+                }
+                items.push(`    <li>${inlineHtml(item)}</li>`);
+            }
+            out.push(`<ol>\n${items.join('\n')}\n</ol>`);
+            continue;
+        }
+
         const para = [];
         while (
             i < lines.length &&
@@ -127,6 +147,7 @@ function render(source) {
             !/^(#{1,3})\s+/.test(lines[i]) &&
             !/^```/.test(lines[i]) &&
             !/^-\s+/.test(lines[i]) &&
+            !/^\d+\.\s+/.test(lines[i]) &&
             !/^\|/.test(lines[i])
         ) {
             para.push(lines[i]);
@@ -184,21 +205,36 @@ function rootRelative(html) {
     return html.replace(/(href|src)="(?!https?:|#|\/|mailto:)/g, '$1="/');
 }
 
-const source = fs.readFileSync(path.join(ROOT, 'spec/quote-markup.md'), 'utf8');
-const description =
-    'Quote Markup is a profile of microformats2 h-cite and schema.org Quotation for marking up a quotation: the speaker, the work, the source type and a save link.';
-
-let html = pageHtml({
-    title: 'Quote Markup — Quips',
-    metaDescription: description,
-    socialDescription: description,
-    canonicalPath: 'spec/quote-markup.html',
-    contentHtml: render(source)
-});
-html = html.replace('    </style>\n</head>', `${EXTRA_CSS}    </style>\n</head>`);
-html = html.replace('"email": "feedback@quipsapp.com"', '"email": "nate@quipsapp.com"');
-html = rootRelative(html);
+const PAGES = [
+    {
+        source: 'spec/quote-markup.md',
+        output: 'spec/quote-markup.html',
+        title: 'Quote Markup — Quips',
+        description:
+            'Quote Markup is a profile of microformats2 h-cite and schema.org Quotation for marking up a quotation: the speaker, the work, the source type and a save link.'
+    },
+    {
+        source: 'spec/import-format.md',
+        output: 'spec/import-format.html',
+        title: 'Import Format — Quips',
+        description:
+            'The Quips import file format: how AI assistants and scripts write a JSON file of quotes that Quips imports, with the full spec, a JSON Schema and an example.'
+    }
+];
 
 fs.mkdirSync(path.join(ROOT, 'spec'), { recursive: true });
-fs.writeFileSync(path.join(ROOT, 'spec/quote-markup.html'), html, 'utf8');
-console.log('build-spec: wrote spec/quote-markup.html from spec/quote-markup.md');
+for (const page of PAGES) {
+    const source = fs.readFileSync(path.join(ROOT, page.source), 'utf8');
+    let html = pageHtml({
+        title: page.title,
+        metaDescription: page.description,
+        socialDescription: page.description,
+        canonicalPath: page.output,
+        contentHtml: render(source)
+    });
+    html = html.replace('    </style>\n</head>', `${EXTRA_CSS}    </style>\n</head>`);
+    html = html.replace('"email": "feedback@quipsapp.com"', '"email": "nate@quipsapp.com"');
+    html = rootRelative(html);
+    fs.writeFileSync(path.join(ROOT, page.output), html, 'utf8');
+    console.log(`build-spec: wrote ${page.output} from ${page.source}`);
+}

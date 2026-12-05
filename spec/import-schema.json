@@ -1,0 +1,411 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://quipsapp.com/spec/import-schema.json",
+  "title": "Quips import file",
+  "description": "A JSON file of quotes that Quips imports under Settings › Import & Export › Import from File. Format version 2. Spec, with instructions for AI assistants: https://quipsapp.com/spec/import-format.html",
+  "type": "object",
+  "required": [
+    "version",
+    "exportDate",
+    "quotes"
+  ],
+  "properties": {
+    "version": {
+      "const": "1.0",
+      "description": "Always \"1.0\"."
+    },
+    "formatVersion": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 2,
+      "description": "2 for this spec. Quips refuses a number newer than it knows. Missing reads as 1."
+    },
+    "exportDate": {
+      "$ref": "#/$defs/dateTime",
+      "description": "When the file was made."
+    },
+    "quotes": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/quote"
+      }
+    },
+    "authors": {
+      "type": "array",
+      "description": "Authors to add even if no quote names them, or details for authors the quotes name.",
+      "items": {
+        "$ref": "#/$defs/author"
+      }
+    },
+    "tags": {
+      "type": "array",
+      "description": "Tags to add even if no quote uses them.",
+      "items": {
+        "$ref": "#/$defs/tag"
+      }
+    },
+    "collections": {
+      "type": "array",
+      "description": "Collections to create with their own color, icon and summary.",
+      "items": {
+        "$ref": "#/$defs/collection"
+      }
+    }
+  },
+  "$defs": {
+    "dateTime": {
+      "type": "string",
+      "pattern": "^-?\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:?\\d{2})$",
+      "description": "ISO 8601 date-time. Write YYYY-MM-DDTHH:mm:ssZ; a quote's timestamp is the day at 00:00:00Z. Fractional seconds and a numeric offset are also read. A BC year is negative (44 BC is -0043)."
+    },
+    "calendarDate": {
+      "type": "string",
+      "pattern": "^-?\\d{4}-\\d{2}-\\d{2}$",
+      "description": "ISO 8601 calendar date, YYYY-MM-DD. A BC year is negative (322 BC is -0321)."
+    },
+    "colorName": {
+      "enum": [
+        "rose",
+        "red",
+        "orange",
+        "amber",
+        "yellow",
+        "lime",
+        "green",
+        "teal",
+        "cyan",
+        "sky",
+        "blue",
+        "indigo",
+        "violet",
+        "purple",
+        "magenta",
+        "gray"
+      ],
+      "description": "A Quips palette token."
+    },
+    "datePrecision": {
+      "enum": [
+        "fullDate",
+        "monthYear",
+        "year",
+        "unknown"
+      ]
+    },
+    "lifeDatePrecision": {
+      "enum": [
+        "fullDate",
+        "monthYear",
+        "year"
+      ]
+    },
+    "quote": {
+      "type": "object",
+      "required": [
+        "id",
+        "content",
+        "timestamp",
+        "notes",
+        "source",
+        "isFavorite",
+        "colorName",
+        "tags"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Unique within the file. A UUID string is best. An id the library already has marks the entry as that quote."
+        },
+        "content": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 5000,
+          "description": "The quote's words, without surrounding quotation marks. Longer text is cut to 5,000 characters."
+        },
+        "timestamp": {
+          "$ref": "#/$defs/dateTime",
+          "description": "The day the quote was said or written, at 00:00:00Z. The 1st of the month for monthYear, January 1st for year, any value for unknown."
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 2000,
+          "description": "The person's own note. \"\" when none."
+        },
+        "source": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "The book, talk, course, episode, film or page it came from. \"\" when none."
+        },
+        "isFavorite": {
+          "type": "boolean"
+        },
+        "colorName": {
+          "$ref": "#/$defs/colorName"
+        },
+        "tags": {
+          "type": "array",
+          "maxItems": 8,
+          "items": {
+            "$ref": "#/$defs/tag"
+          }
+        },
+        "authors": {
+          "description": "Who said or wrote it, at most 5. An array of author objects, or an array of plain name strings; not a mix of the two.",
+          "anyOf": [
+            {
+              "type": "array",
+              "maxItems": 5,
+              "items": {
+                "$ref": "#/$defs/author"
+              }
+            },
+            {
+              "type": "array",
+              "maxItems": 5,
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100
+              }
+            }
+          ]
+        },
+        "datePrecision": {
+          "$ref": "#/$defs/datePrecision",
+          "description": "How much of timestamp is known. Missing reads as fullDate."
+        },
+        "dateIsConfirmed": {
+          "type": "boolean",
+          "description": "false for a guessed or inferred date: kept off On This Day and listed in Tidy Library to check. Missing reads as true."
+        },
+        "sourceType": {
+          "enum": [
+            "unspecified",
+            "inPerson",
+            "book",
+            "article",
+            "newspaper",
+            "magazine",
+            "comic",
+            "movie",
+            "television",
+            "podcast",
+            "radio",
+            "song",
+            "speech",
+            "interview",
+            "website",
+            "socialMedia",
+            "video",
+            "game",
+            "letter",
+            "poem",
+            "play",
+            "lecture",
+            "documentary"
+          ],
+          "description": "The kind of source."
+        },
+        "collectionNames": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "Collections to file the quote in, by name. Missing names are created. Missing or empty files it in the default collection."
+        },
+        "dateAdded": {
+          "$ref": "#/$defs/dateTime",
+          "description": "When it was added to the library. Missing reads as the moment of import."
+        },
+        "placeName": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "Where it was said."
+        },
+        "latitude": {
+          "type": "number",
+          "minimum": -90,
+          "maximum": 90
+        },
+        "longitude": {
+          "type": "number",
+          "minimum": -180,
+          "maximum": 180
+        }
+      },
+      "dependentRequired": {
+        "latitude": [
+          "longitude"
+        ],
+        "longitude": [
+          "latitude"
+        ]
+      }
+    },
+    "author": {
+      "type": "object",
+      "required": [
+        "name"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "dateOfBirth": {
+          "$ref": "#/$defs/calendarDate"
+        },
+        "dateOfBirthPrecision": {
+          "$ref": "#/$defs/lifeDatePrecision"
+        },
+        "dateOfDeath": {
+          "$ref": "#/$defs/calendarDate"
+        },
+        "dateOfDeathPrecision": {
+          "$ref": "#/$defs/lifeDatePrecision"
+        },
+        "bio": {
+          "type": "string",
+          "maxLength": 1000
+        }
+      }
+    },
+    "tag": {
+      "type": "object",
+      "required": [
+        "name",
+        "colorName",
+        "hidden"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 50
+        },
+        "colorName": {
+          "$ref": "#/$defs/colorName"
+        },
+        "hidden": {
+          "type": "boolean",
+          "description": "Use false."
+        }
+      }
+    },
+    "collection": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "colorName",
+        "iconName",
+        "isDefault"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "not": {
+            "const": "quips-public-imports"
+          },
+          "description": "Any unique string, such as a UUID. quips-public-imports is reserved."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "colorName": {
+          "$ref": "#/$defs/colorName"
+        },
+        "iconName": {
+          "enum": [
+            "folder",
+            "books.vertical",
+            "text.book.closed",
+            "book.closed",
+            "doc.text",
+            "newspaper",
+            "pencil",
+            "checklist",
+            "calendar",
+            "target",
+            "flag",
+            "quote.bubble",
+            "bookmark",
+            "tag",
+            "heart",
+            "heart.text.square",
+            "star",
+            "sparkles",
+            "hands.and.sparkles",
+            "lightbulb",
+            "flame",
+            "bolt",
+            "leaf",
+            "figure.mind.and.body",
+            "figure.yoga",
+            "cross.case",
+            "sun.max",
+            "moon",
+            "drop",
+            "snowflake",
+            "mountain.2",
+            "person.3",
+            "person.2",
+            "figure.2.and.child.holdinghands",
+            "house",
+            "briefcase",
+            "graduationcap",
+            "dollarsign.circle",
+            "banknote",
+            "airplane",
+            "car",
+            "map",
+            "beach.umbrella",
+            "music.note",
+            "guitars",
+            "paintpalette",
+            "theatermasks",
+            "camera",
+            "movieclapper",
+            "popcorn",
+            "gamecontroller",
+            "puzzlepiece",
+            "fork.knife",
+            "cup.and.saucer",
+            "wineglass",
+            "gift",
+            "party.popper",
+            "fireworks",
+            "trophy",
+            "bird",
+            "pawprint",
+            "figure.highintensity.intervaltraining",
+            "soccerball",
+            "baseball",
+            "tennisball",
+            "volleyball",
+            "american.football.professional",
+            "basketball",
+            "shield.righthalf.filled"
+          ],
+          "description": "An SF Symbols name from the Quips collection icon set."
+        },
+        "isDefault": {
+          "const": false,
+          "description": "Use false. Quips keeps its own default collection."
+        },
+        "summary": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "createdDate": {
+          "$ref": "#/$defs/dateTime"
+        }
+      }
+    }
+  }
+}

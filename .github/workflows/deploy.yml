@@ -44,8 +44,9 @@ jobs:
       #
       # Deliberately not published: .data-version, .gitignore, .github/, docs/,
       # scripts/, serve.sh. Nothing on the site or in the app links to them.
-      # spec/ and legal/ are published: spec/ is the public Quote Markup spec, and the
-      # app fetches legal/*.md.
+      # spec/ and legal/ are published: spec/ holds the public Quote Markup spec and the
+      # Quips import format (with its schema and example), and the app fetches legal/*.md.
+      # llms.txt points AI assistants at the import format.
       - name: Archive site (allowlist), keeping .well-known
         run: |
           set -euo pipefail
@@ -54,7 +55,7 @@ jobs:
           dirs=(.well-known collections css fonts go images js legal links quote-unquote save spec)
 
           # Root files the site cannot work without. tar fails if one is missing.
-          files=(CNAME robots.txt sitemap.xml icons.json
+          files=(CNAME robots.txt llms.txt sitemap.xml icons.json
                  announcements.json faqs.json releases.json
                  collections.json collections-stats.json)
           for page in *.html; do files+=("$page"); done
