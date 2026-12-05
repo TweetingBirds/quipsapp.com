@@ -5,3 +5,4 @@
 .links-page .qu-archive-item { border: 1px solid var(--border-color); }
 .links-heading { margin: 1rem 0 0; font-size: 1rem; font-weight: 600; color: var(--text-secondary); text-align: center; }
 .links-btn { width: 100%; padding: 1rem 1.25rem; font-size: 1rem; }
+.links-pinned .qu-archive-item { border-color: var(--accent-primary-dark); border-width: 2px; }

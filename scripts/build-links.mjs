@@ -12,6 +12,12 @@
 //      when its post goes out.
 //   3. The standing links: App Store, subscribe, collections, What's New.
 //
+// Above all of that, links/links.json can list "pinned" cards: a launch or other
+// short-lived news card with its own from and until (US Eastern), e.g. "New in
+// Quips 2.2" for the two weeks after a release. A pinned card may link to the App
+// Store through /go/appstore.html with a "placement" (it becomes ?p=..., and the
+// App Store campaign token website-<placement>); go/appstore.html must allow it.
+//
 // links/links.json lists the social weeks: week (the Monday, YYYY-MM-DD) and links,
 // each with title, text, href (a root-relative site path like
 // /collections/new-year.html, no query string), an optional label (the eyebrow,
@@ -42,6 +48,8 @@ const ARCHIVE = path.join(ROOT, 'quote-unquote.html');
 const ZONE = 'America/New_York';
 const WEEK_FIELDS = new Set(['week', 'from', 'links']);
 const LINK_FIELDS = new Set(['label', 'title', 'text', 'href', 'from']);
+const PINNED_FIELDS = new Set(['label', 'title', 'text', 'href', 'placement', 'from', 'until']);
+const APP_STORE = '/go/appstore.html';
 const DAY = 24 * 60 * 60 * 1000;
 
 const problems = [];
@@ -187,6 +195,48 @@ function loadWeeks() {
     return weeks;
 }
 
+// Placements go/appstore.html accepts, read from its ALLOWED_PLACEMENTS list.
+function placements() {
+    const html = fs.readFileSync(path.join(ROOT, 'go', 'appstore.html'), 'utf8');
+    const m = /ALLOWED_PLACEMENTS = \[([^\]]*)\]/.exec(html);
+    return new Set(m ? m[1].split(',').map((x) => x.trim().replace(/^'|'$/g, '')) : []);
+}
+
+function loadPinned() {
+    const source = JSON.parse(fs.readFileSync(SOURCE, 'utf8'));
+    const ids = collectionIds();
+    const allowed = placements();
+    return (source.pinned || []).map((card, i) => {
+        const where = `pinned[${i}]`;
+        const bad = Object.keys(card).filter((k) => !PINNED_FIELDS.has(k));
+        if (bad.length) problems.push(`${where}: unknown field(s) ${bad.join(', ')}`);
+        for (const k of ['title', 'text', 'href', 'from', 'until']) {
+            if (typeof card[k] !== 'string' || !card[k].trim()) problems.push(`${where}.${k}: required`);
+        }
+        checkHref(card.href, where, ids);
+        let href = card.href;
+        if (card.placement !== undefined) {
+            if (card.href !== APP_STORE) problems.push(`${where}.placement: only for href ${APP_STORE}`);
+            else if (!allowed.has(card.placement)) problems.push(`${where}.placement: "${card.placement}" isn't in ALLOWED_PLACEMENTS in go/appstore.html`);
+            else href = `${APP_STORE}?p=${card.placement}`;
+        }
+        const from = eastern(card.from, `${where}.from`);
+        const until = eastern(card.until, `${where}.until`);
+        if (from !== null && until !== null && until <= from) problems.push(`${where}: until must be after from`);
+        return { ...card, href, from, until };
+    });
+}
+
+function pinnedCard(card) {
+    return `                <a class="qu-archive-item links-pinned-card" href="${escapeHtml(card.href)}" data-from="${stamp(card.from)}" data-until="${stamp(card.until)}" hidden>
+                    <span class="qu-archive-number">${escapeHtml(card.label || '')}</span>
+                    <div class="qu-archive-item-body">
+                        <h3>${escapeHtml(card.title)}</h3>
+                        <p>${escapeHtml(card.text)}</p>
+                    </div>
+                </a>`;
+}
+
 function issueCard(issue, attrs = '') {
     return `                <a class="qu-archive-item links-issue" href="${escapeHtml(issue.href)}"${attrs}>
                     <span class="qu-archive-number">${escapeHtml(issue.number)}</span>
@@ -251,7 +301,7 @@ function shell() {
     };
 }
 
-function render(weeks, issues) {
+function render(weeks, issues, pinned) {
     const { theme, header, footer } = shell();
     const now = Date.now();
     const desc = 'Links from the Quips Instagram: this week’s Quote Unquote, the posts behind “link in bio”, and the Quips app for iPhone, iPad and Mac.';
@@ -318,7 +368,12 @@ function render(weeks, issues) {
             <h1 class="qu-section-title">Links</h1>
             <p class="links-intro">Hi, I’m Nate. I make Quips, and every Thursday I trace one famous quote back to where it really came from.</p>
 
-            <!-- Every week from links/links.json, hidden. js/links.js shows the one that covers now. -->
+${pinned.length ? `            <!-- Pinned cards from links/links.json, hidden; js/links.js shows each during its window. -->
+            <div class="qu-archive-list links-pinned">
+${pinned.map(pinnedCard).join('\n')}
+            </div>
+
+` : ''}            <!-- Every week from links/links.json, hidden. js/links.js shows the one that covers now. -->
 ${weeks.map((w) => weekBlock(w, issues)).join('\n')}
 
             <!-- Shown when no week is live, or without JavaScript. -->
@@ -350,13 +405,14 @@ ${issueCards(issues, now, Infinity)}
 const check = process.argv.includes('--check');
 const issues = loadIssues();
 const weeks = loadWeeks();
-const page = render(weeks, issues);
+const pinned = loadPinned();
+const page = render(weeks, issues, pinned);
 if (problems.length) {
     console.error(`build-links: links/links.json has ${problems.length} problem(s):\n${problems.map((p) => `  • ${p}`).join('\n')}`);
     process.exit(1);
 }
 if (check) {
-    console.log(`build-links: ok (${weeks.length} week(s), ${issues.length} issues)`);
+    console.log(`build-links: ok (${weeks.length} week(s), ${pinned.length} pinned, ${issues.length} issues)`);
 } else {
     fs.writeFileSync(OUTPUT, page);
     console.log(`build-links: wrote links/index.html (${weeks.length} week(s), ${issues.length} issues)`);
